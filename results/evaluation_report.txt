@@ -1,0 +1,24 @@
+================================================================================
+BÁO CÁO THỰC NGHIỆM TRUY VẤN LOD
+================================================================================
+
+Truy vấn   Baseline    K-Means     DBSCAN   Spd_KM   Spd_DB   Rec_KM   Rec_DB   CHR_KM   CHR_DB
+------------------------------------------------------------------------------------------
+Q1          7.12ms      4.07ms      4.17ms    1.75x    1.71x    1.000    1.000    1.000    1.000
+Q2          6.03ms      6.44ms      5.54ms    0.94x    1.09x    0.668    0.594    0.200    0.125
+Q3          3.44ms      9.38ms      8.65ms    0.37x    0.40x    1.000    0.895    0.200    0.125
+Q4         39.76ms     48.25ms     33.71ms    0.82x    1.18x    1.000    0.899    0.200    0.250
+Q5         47.31ms     51.67ms     40.94ms    0.92x    1.16x    1.000    0.889    0.200    0.125
+Q6         39.39ms     43.12ms     41.44ms    0.91x    0.95x    1.000    0.893    0.200    0.250
+------------------------------------------------------------------------------------------
+Avg                                        0.95x    1.08x    0.945    0.862    0.333    0.312
+
+Diễn giải:
+  Speedup  : số lần nhanh hơn baseline (>1 = có cải thiện)
+  Recall   : tỉ lệ kết quả đúng tìm được (1.0 = không mất kết quả)
+  CHR      : Cluster Hit Ratio = clusters tìm / tổng clusters (thấp hơn = hiệu quả hơn)
+  DBSCAN chọn top clusters đến khi đủ 85% entities của nhóm mục tiêu.
+
+Kết luận:
+  K-Means: chưa cải thiện tốc độ (avg 0.95x), recall=0.945, CHR=0.333.
+  DBSCAN:  tốc độ 1.08x, recall=0.862, CHR=0.312 (top-N clusters, 85% coverage).

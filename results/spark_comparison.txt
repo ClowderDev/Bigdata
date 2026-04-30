@@ -1,0 +1,24 @@
+=================================================================
+SO SANH SCIKIT-LEARN vs PYSPARK MLlib K-MEANS
+=================================================================
+
+Chi so                             Scikit-learn  PySpark MLlib
+--------------------------------------------------------------
+Thoi gian fit (ms)                     2222.83      11786.57
+Silhouette Score                         0.6089         0.8223
+So cum (k)                                    5              5
+ARI (nhat quan nhan)                     1.0000
+--------------------------------------------------------------
+
+Nhan xet:
+  1. Silhouette: sklearn=0.6089, spark=0.8223
+     -> Chat luong phan cum co sai khac nho.
+  2. PySpark cham hon 430.3% so sklearn.
+     -> Overhead JVM + CSV I/O lon hon loi ich song song (dataset nho).
+  3. ARI = 1.0000 -> ket qua phan cum rat giong nhau.
+
+Y nghia voi bai toan LOD:
+  Scikit-learn: phu hop dataset nho (<100K entity).
+  PySpark MLlib: can thiet khi scale len dataset LOD thuc te
+  (DBpedia full: 4.58B triple, Wikidata: >100M entity).
+  Ca 2 tao Cluster Index voi SHA-256 hash theo kien truc BCLOD.

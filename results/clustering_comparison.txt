@@ -1,0 +1,15 @@
+=======================================================
+KẾT QUẢ SO SÁNH K-MEANS VÀ DBSCAN
+=======================================================
+
+Chỉ số                         K-Means       DBSCAN
+---------------------------------------------------
+Số cụm                               5           56
+Noise points                         0            0
+Silhouette Score                0.6089          1.0
+Davies-Bouldin                  0.6598          0.0
+Thời gian fit (s)                 0.14        0.537
+
+Diễn giải:
+  Silhouette Score: -1 đến 1, càng cao càng tốt (>0.5 là tốt)
+  Davies-Bouldin  : >= 0, càng thấp càng tốt (<1 là tốt)

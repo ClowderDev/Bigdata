@@ -1,0 +1,7 @@
+query_id,query_name,predicates,n_results_baseline,baseline_ms,kmeans_ms,dbscan_ms,speedup_kmeans,speedup_dbscan,recall_kmeans,recall_dbscan,chr_kmeans,chr_dbscan
+Q1,Truy vấn đơn – 1 predicate phổ biến,dbo:birthPlace,2550,7.123,4.074,4.175,1.75,1.71,1.0,1.0,1.0,1.0
+Q2,Truy vấn đơn – predicate đặc trưng nhóm Scientist,dbo:almaMater,1497,6.034,6.438,5.545,0.94,1.09,0.668,0.594,0.2,0.125
+Q3,Truy vấn đơn – predicate đặc trưng nhóm Athlete,dbo:sport,1000,3.444,9.381,8.653,0.37,0.4,1.0,0.895,0.2,0.125
+Q4,Truy vấn kết hợp – 2 predicate đặc trưng Politician,"dbo:party, dbo:office",1000,39.764,48.253,33.706,0.82,1.18,1.0,0.899,0.2,0.25
+Q5,Truy vấn kết hợp – 2 predicate đặc trưng Artist,"dbo:genre, dbo:instrument",1000,47.314,51.674,40.944,0.92,1.16,1.0,0.889,0.2,0.125
+Q6,Truy vấn kết hợp – 3 predicate đặc trưng Businessman,"dbo:company, dbo:industry, dbo:title",1000,39.39,43.115,41.441,0.91,0.95,1.0,0.893,0.2,0.25
